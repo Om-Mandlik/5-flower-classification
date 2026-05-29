@@ -1,0 +1,54 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Flower Classifier</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Flower Species Classifier</h1>
+    <h2>Check if your flower image is</h2>
+    <ul>
+        <li>Rose</li>
+        <li>Sunflower</li>
+        <li>Dandelion</li>
+        <li>Daisy</li>
+        <li>Tulips</li>
+    </ul>
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <input type="file" name="image" required>
+
+        <br>
+
+        <button type="submit">
+            Predict
+        </button>
+
+    </form>
+
+    {% if prediction %}
+
+        <div class="result">
+
+            Prediction: {{ prediction }}
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
